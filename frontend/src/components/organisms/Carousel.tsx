@@ -1,33 +1,30 @@
-import { Button } from '../atoms/Button'
-
-interface CarouselSlide {
-  id: number
-  imageUrl: string
-  title: string
+type CarroselItem = {
+    img?: string;
+    text: string;
+    description: string;
 }
 
-interface CarouselProps {
-  slides: CarouselSlide[]
-  onSelect: (id: number) => void
+type CarrouselProps = {
+    text: string;
+    carrouselItems: CarroselItem[];
 }
 
-export function Carousel({ slides, onSelect }: CarouselProps) {
-  if (slides.length === 0) return null
+export default function Carrousel({ text, carrouselItems }: CarrouselProps) {
+    return (
+        <section aria-label="Carrusel de destacados">
+            {text && <h2>{text}</h2>}
+            <div>
+                {carrouselItems.map((item, index) => (
+                    <article key={index}>
+                        {item.img && <img src={item.img} alt="" />}
+                        <h3>{item.text}</h3>
+                        <p>{item.description}</p>
+                    </article>
+                ))}
 
-  return (
-    <section
-      tabIndex={slides.length > 1 ? 0 : undefined}
-      className="mb-8 flex snap-x snap-mandatory overflow-x-auto rounded-xl border border-stone-200 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
-    >
-      {slides.map(({ id, imageUrl, title }) => (
-        <div key={id} className="grid w-full shrink-0 snap-start snap-always sm:grid-cols-2">
-          <img src={imageUrl} alt="" loading="lazy" className="h-44 w-full bg-stone-100 object-contain sm:h-56" />
-          <div className="flex min-w-0 flex-col items-start justify-center gap-4 p-5 sm:p-8">
-            <h2 className="break-words text-2xl font-semibold">{title}</h2>
-            <Button onClick={() => onSelect(id)}>Ver</Button>
-          </div>
-        </div>
-      ))}
-    </section>
-  )
+            </div>
+
+
+        </section>
+    )
 }
